@@ -4,5 +4,17 @@
     "name": "Roblox Delta Executor",
     "description": "Delta is a revolutionary new way to experience the world of scripting with its extensive library of features that will make your life easier.",
     "downloadUrl": "https://delta.filenetwork.vip/file/Delta-2.750.2046-03.apk"
+  },
+  {
+    "platform": "iphone",
+    "name": "Roblox Delta Executor",
+    "description": "Delta is a revolutionary new way to experience the world of scripting with its extensive library of features that will make your life easier.",
+    "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/IpaFiles/Delta-2.750.2046.ipa"
+  },
+  {
+    "platform": "iphone",
+    "name": "Husk",
+    "description": "Run Android apps from APK files on your iPhone without starting a full Android system.",
+    "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/IpaFiles/Husk.ipa"
   }
 ]
