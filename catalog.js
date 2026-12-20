@@ -1,0 +1,108 @@
+const byId = id => document.getElementById(id);
+const formats = new Map([["iphone", "IPA"], ["android", "APK"]]);
+let platform = "iphone";
+let catalog = null;
+let page = 0;
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+
+function validApp(app) {
+  const format = formats.get(app?.platform);
+  return format && typeof app.name === "string" && app.name.trim() &&
+    typeof app.description === "string" && typeof app.file === "string" &&
+    /^[a-z0-9][a-z0-9._ -]*$/i.test(app.file) &&
+    app.file.toUpperCase().endsWith("." + format);
+}
+
+function card(app) {
+  const format = formats.get(app.platform);
+  const article = element("article", "card", "");
+  const icon = element("div", "app-icon", app.name.trim()[0].toUpperCase());
+  icon.setAttribute("aria-hidden", "true");
+  const bottom = element("div", "card-bottom", "");
+  const link = element("a", "download", "Download");
+  link.href = "./apps/" + app.platform + "/" + encodeURIComponent(app.file);
+  link.download = app.file;
+  link.setAttribute("aria-label", "Download " + app.name + " (" + format + ")");
+  bottom.append(element("span", "tag", format), link);
+  article.append(icon, element("h3", "", app.name), element("p", "", app.description), bottom);
+  return article;
+}
+
+function render() {
+  const title = platform === "iphone" ? "iPhone" : "Android";
+  byId("heading").textContent = title + " apps";
+  if (!catalog) return;
+  const query = byId("search").value.trim().toLowerCase();
+  const matches = catalog.filter(app => app.platform === platform &&
+    (app.name + " " + app.description).toLowerCase().includes(query));
+  const limit = Number(byId("limit").value);
+  const start = page * limit;
+  const visible = matches.slice(start, start + limit);
+  byId("count").textContent = matches.length ? (start + 1) + "–" + (start + visible.length) + " of " + matches.length : "0 apps";
+  byId("grid").replaceChildren(...visible.map(card));
+  if (!visible.length) {
+    const message = query ? "No matching apps. Try another search." : "No " + title + " apps have been published yet.";
+    byId("grid").append(element("p", "empty", message));
+  }
+  byId("pager").hidden = matches.length <= limit;
+  byId("previous").disabled = page === 0;
+  byId("next").disabled = start + limit >= matches.length;
+}
+
+function resetPage() { page = 0; render(); }
+byId("search").addEventListener("input", resetPage);
+byId("limit").addEventListener("change", resetPage);
+byId("previous").onclick = () => { page--; render(); };
+byId("next").onclick = () => { page++; render(); };
+const platforms = document.querySelectorAll("[data-platform]");
+for (const button of platforms) {
+  button.onclick = () => {
+    platform = button.dataset.platform;
+    for (const other of platforms) other.setAttribute("aria-pressed", String(other === button));
+    resetPage();
+  };
+}
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  byId("theme").textContent = theme === "dark" ? "Light mode" : "Dark mode";
+}
+let initialTheme = "dark";
+try { if (localStorage.getItem("bra1d-ipa-theme") === "light") initialTheme = "light"; } catch {}
+setTheme(initialTheme);
+byId("theme").onclick = () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(theme);
+  try { localStorage.setItem("bra1d-ipa-theme", theme); } catch {}
+};
+
+async function loadJSON(file) {
+  const response = await fetch("./json/" + file, { cache: "no-cache" });
+  if (!response.ok) throw new Error("Could not load " + file);
+  return response.json();
+}
+
+async function load() {
+  try {
+    const [apps, settings] = await Promise.all([loadJSON("apps.json"), loadJSON("settings.json")]);
+    if (!Array.isArray(apps) || !apps.every(validApp)) throw new Error("Invalid catalog");
+    const limits = settings.resultLimits;
+    if (!Array.isArray(limits) || !limits.every(n => Number.isSafeInteger(n) && n > 0) ||
+        !limits.includes(settings.defaultLimit)) throw new Error("Invalid result limits");
+    for (const n of limits) byId("limit").add(new Option(String(n), String(n)));
+    byId("limit").value = settings.defaultLimit;
+    byId("limit").disabled = false;
+    catalog = apps;
+    render();
+  } catch {
+    byId("count").textContent = "Catalog unavailable";
+    byId("grid").replaceChildren(element("p", "empty", "The catalog could not be loaded. Refresh to try again."));
+  }
+}
+load();
