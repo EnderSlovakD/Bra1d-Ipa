@@ -1,8 +1,8 @@
 [
-    {
-    "platform": "iphone",
+  {
+    "platform": "android",
     "name": "Roblox Delta Executor",
     "description": "Delta is a revolutionary new way to experience the world of scripting with its extensive library of features that will make your life easier.",
-    "file": "Delta-2.750.2046.ipa"
-  }
+    "downloadUrl": "https://delta.filenetwork.vip/file/Delta-2.750.2046-03.apk"
+  },
 ]
