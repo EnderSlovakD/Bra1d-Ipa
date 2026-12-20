@@ -75,11 +75,18 @@ byId("limit").addEventListener("change", resetPage);
 byId("previous").onclick = () => { page--; render(); };
 byId("next").onclick = () => { page++; render(); };
 const platforms = document.querySelectorAll("[data-platform]");
+let platformChosen = false;
+function selectPlatform(value) {
+  platform = value;
+  for (const button of platforms) {
+    button.setAttribute("aria-pressed", String(button.dataset.platform === value));
+  }
+  resetPage();
+}
 for (const button of platforms) {
   button.onclick = () => {
-    platform = button.dataset.platform;
-    for (const other of platforms) other.setAttribute("aria-pressed", String(other === button));
-    resetPage();
+    platformChosen = true;
+    selectPlatform(button.dataset.platform);
   };
 }
 
@@ -114,7 +121,8 @@ async function load() {
     byId("limit").value = settings.defaultLimit;
     byId("limit").disabled = false;
     catalog = apps;
-    render();
+    const onlyAndroid = apps.length > 0 && apps.every(app => app.platform === "android");
+    selectPlatform(!platformChosen && onlyAndroid ? "android" : platform);
   } catch {
     byId("count").textContent = "Catalog unavailable";
     byId("grid").replaceChildren(element("p", "empty", "The catalog could not be loaded. Refresh to try again."));
