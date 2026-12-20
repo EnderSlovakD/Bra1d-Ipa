@@ -11,12 +11,26 @@ function element(tag, className, text) {
   return node;
 }
 
-function validApp(app) {
+function downloadHref(app) {
   const format = formats.get(app?.platform);
-  return format && typeof app.name === "string" && app.name.trim() &&
-    typeof app.description === "string" && typeof app.file === "string" &&
-    /^[a-z0-9][a-z0-9._ -]*$/i.test(app.file) &&
-    app.file.toUpperCase().endsWith("." + format);
+  if (!format) return null;
+  if (app.downloadUrl !== undefined) {
+    try {
+      const url = new URL(app.downloadUrl);
+      if (url.protocol === "https:" && !url.username && !url.password) return url.href;
+    } catch {}
+    return null;
+  }
+  if (typeof app.file === "string" && /^[a-z0-9][a-z0-9._ -]*$/i.test(app.file) &&
+      app.file.toUpperCase().endsWith("." + format)) {
+    return "./apps/" + app.platform + "/" + encodeURIComponent(app.file);
+  }
+  return null;
+}
+
+function validApp(app) {
+  return typeof app?.name === "string" && app.name.trim() &&
+    typeof app.description === "string" && downloadHref(app) !== null;
 }
 
 function card(app) {
@@ -26,8 +40,8 @@ function card(app) {
   icon.setAttribute("aria-hidden", "true");
   const bottom = element("div", "card-bottom", "");
   const link = element("a", "download", "Download");
-  link.href = "./apps/" + app.platform + "/" + encodeURIComponent(app.file);
-  link.download = app.file;
+  link.href = downloadHref(app);
+  if (!app.downloadUrl) link.download = app.file;
   link.setAttribute("aria-label", "Download " + app.name + " (" + format + ")");
   bottom.append(element("span", "tag", format), link);
   article.append(icon, element("h3", "", app.name), element("p", "", app.description), bottom);
@@ -83,7 +97,8 @@ byId("theme").onclick = () => {
 };
 
 async function loadJSON(file) {
-  const response = await fetch("./json/" + file, { cache: "no-cache" });
+  let response = await fetch("./json/" + file, { cache: "no-cache" });
+  if (response.status === 404) response = await fetch("./" + file, { cache: "no-cache" });
   if (!response.ok) throw new Error("Could not load " + file);
   return response.json();
 }
