@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo editor · Bra1d Ipa</title>
+<style>
+:root{color-scheme:dark;--bg:#090b14;--panel:#111526;--panel2:#171d33;--text:#f4f5ff;--muted:#a1aac4;--line:#272e49;--accent:#397bff;--purple:#9857ff}
+[data-theme="light"]{color-scheme:light;--bg:#f4f6fc;--panel:#fff;--panel2:#eef1fb;--text:#171a2a;--muted:#66708a;--line:#dce1f0;--accent:#2868ed;--purple:#8244e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#5730a52a,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+header{border-bottom:1px solid var(--line);padding:17px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:20px;font-weight:800;display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--purple));display:grid;place-items:center;color:white;flex:none}
+a{color:inherit;text-underline-offset:4px}main{max-width:980px;width:92%;margin:36px auto 70px}h1{font-size:clamp(28px,5vw,38px);letter-spacing:-1px;margin:0 0 7px}h2{font-size:19px;margin:0 0 17px}p{margin:0 0 15px;color:var(--muted)}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}.panel{padding:21px;background:var(--panel);border:1px solid var(--line);border-radius:17px;min-width:0;box-shadow:0 14px 40px #0002}.full{grid-column:1/-1}.fields{display:grid;gap:12px}.preview{min-height:106px;display:flex;align-items:center;gap:13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:18px;overflow-wrap:anywhere}.preview strong{min-width:0}.icon{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;color:white;font-size:21px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--purple))}.icon.has-image{background:transparent}.icon img{width:100%;height:100%;object-fit:contain;border-radius:inherit}.brand-icon{width:var(--logo-size,38px);height:var(--logo-size,38px);border-radius:12px}.brand-icon.has-image{width:auto;max-width:min(200px,65%)}.brand-icon img{width:auto;max-width:100%;height:100%}.favicon-icon{width:32px;height:32px;border-radius:6px;font-size:13px}.tab-preview{min-height:106px}.fake-tab{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:8px;max-width:100%}.fake-tab span{font-size:13px;overflow-wrap:anywhere}.label{display:block;font-weight:650;font-size:13px;margin:0 0 6px}label{min-width:0}select,input{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;width:100%}input[type=range],input[type=checkbox]{accent-color:var(--accent)}input[type=checkbox]{width:auto;margin:0}input[type=file]{font-size:13px}input[type=file]::file-selector-button{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-right:8px;padding:7px;cursor:pointer}.checkbox{display:flex;gap:8px;align-items:center;font-size:14px}.row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}button,.back{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:10px;cursor:pointer;font:inherit;font-weight:650;text-decoration:none}.primary{border:0;background:linear-gradient(110deg,var(--accent),var(--purple));color:#fff}.buttons{display:flex;gap:9px;flex-wrap:wrap;align-items:center}button:disabled,fieldset:disabled{opacity:.55;cursor:not-allowed}fieldset{border:0;margin:0;padding:0;min-width:0}[hidden]{display:none!important}.hint{font-size:13px;color:var(--muted)}.status{margin-top:14px;color:var(--muted);min-height:1.5em}.status.error{color:#ff9b9b}.status.ok{color:#7fe0a2}.notice{border-left:3px solid var(--accent);padding:5px 0 5px 14px;margin:14px 0;color:var(--muted)}.export{display:flex;gap:15px;justify-content:space-between;align-items:center;flex-wrap:wrap}.export p{margin:5px 0 0}.export h2{margin:0}.app-layout{display:grid;grid-template-columns: .7fr 1fr;gap:16px;align-items:start}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:670px){.columns,.app-layout{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:16px}header{padding:12px 14px}.brand{font-size:18px}.back{font-size:13px;padding:9px;white-space:nowrap}main{margin-top:24px}}
+</style>
+<script src="./branding.js" defer></script>
+<script src="./logos.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><div class="mark" aria-hidden="true">B</div>Bra1d Ipa</div><a class="back" href="./index.html">← App library</a></header>
+<main>
+<h1>Logo editor</h1>
+<p>Customize your app icons, header logo and browser tab icon.</p>
+<div class="notice">Changes stay in this editor until you download the JSON files and upload them to your GitHub repository. No GitHub token is needed here.</div>
+<p id="load-status" role="status">Loading current apps and settings…</p>
+<fieldset id="editor-fields" disabled>
+<div class="columns">
+<section class="panel full">
+<h2>App logos</h2>
+<div class="app-layout">
+<div class="fields">
+<label><span class="label">Choose an app</span><select id="app-select"></select></label>
+<div class="preview"><div class="icon" id="app-preview" aria-hidden="true">?</div><strong id="app-name">Select an app</strong></div>
+</div>
+<div class="fields" id="app-image-fields">
+<label><span class="label">Upload app logo</span><input id="app-file" type="file" accept=".png,.jpg,.jpeg,.webp,.svg,.ico,image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,image/vnd.microsoft.icon"></label>
+<div><label class="label" for="app-url">Or paste image URL (HTTPS)</label><div class="row"><input id="app-url" type="url" placeholder="https://…"><button type="button" id="app-apply">Use URL</button></div></div>
+<div class="buttons"><button type="button" id="app-remove">Remove logo</button></div>
+</div>
+</div>
+</section>
+<section class="panel">
+<h2>Header logo</h2>
+<div class="fields">
+<div class="preview"><div id="brand-preview" class="icon brand-icon" aria-hidden="true">B</div><strong id="title-preview">Bra1d Ipa</strong></div>
+<label><span class="label">Upload main logo</span><input id="brand-file" type="file" accept=".png,.jpg,.jpeg,.webp,.svg,.ico,image/*"></label>
+<div><label class="label" for="brand-url">Or paste image URL (HTTPS)</label><div class="row"><input id="brand-url" type="url" placeholder="https://…"><button type="button" id="brand-apply">Use URL</button></div></div>
+<label><span class="label">Logo size <output id="brand-size-value"></output></span><input id="brand-size" type="range" min="28" max="76" step="1" value="38"></label>
+<label class="checkbox"><input id="show-title" type="checkbox" checked> Show Bra1d Ipa text</label>
+<div class="buttons"><button type="button" id="brand-remove">Remove logo</button></div>
+</div>
+</section>
+<section class="panel">
+<h2>Browser tab icon (favicon)</h2>
+<div class="fields">
+<div class="preview tab-preview"><div class="fake-tab"><div id="favicon-preview" class="icon favicon-icon" aria-hidden="true">B</div><span>Bra1d Ipa</span></div></div>
+<label><span class="label">Upload tab icon</span><input id="favicon-file" type="file" accept=".png,.jpg,.jpeg,.webp,.svg,.ico,image/*"></label>
+<div><label class="label" for="favicon-url">Or paste image URL (HTTPS)</label><div class="row"><input id="favicon-url" type="url" placeholder="https://…"><button type="button" id="favicon-apply">Use URL</button></div></div>
+<div class="buttons"><button type="button" id="favicon-remove">Remove icon</button></div>
+<span class="hint">A square image works best for browser tabs.</span>
+</div>
+</section>
+<section class="panel full">
+<div class="export"><div><h2>Save your changes</h2><p>Download both files and upload them to the root of your GitHub repository.</p></div><div class="buttons"><button class="primary" type="button" id="save-apps">Download apps.json</button><button class="primary" type="button" id="save-settings">Download settings.json</button></div></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</section>
+</div>
+</fieldset>
+</main>
+</body>
+</html>

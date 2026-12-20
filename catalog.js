@@ -38,6 +38,7 @@ function card(app) {
   const article = element("article", "card", "");
   const icon = element("div", "app-icon", app.name.trim()[0].toUpperCase());
   icon.setAttribute("aria-hidden", "true");
+  displayImage(icon, app.logo, app.name.trim()[0].toUpperCase());
   const bottom = element("div", "card-bottom", "");
   const link = element("a", "download", "Download");
   link.href = downloadHref(app);
@@ -103,17 +104,11 @@ byId("theme").onclick = () => {
   try { localStorage.setItem("bra1d-ipa-theme", theme); } catch {}
 };
 
-async function loadJSON(file) {
-  let response = await fetch("./json/" + file, { cache: "no-cache" });
-  if (response.status === 404) response = await fetch("./" + file, { cache: "no-cache" });
-  if (!response.ok) throw new Error("Could not load " + file);
-  return response.json();
-}
-
 async function load() {
   try {
-    const [apps, settings] = await Promise.all([loadJSON("apps.json"), loadJSON("settings.json")]);
+    const [apps, settings] = await Promise.all([readCatalogFile("apps.json"), readCatalogFile("settings.json")]);
     if (!Array.isArray(apps) || !apps.every(validApp)) throw new Error("Invalid catalog");
+    applyBranding(settings);
     const limits = settings.resultLimits;
     if (!Array.isArray(limits) || !limits.every(n => Number.isSafeInteger(n) && n > 0) ||
         !limits.includes(settings.defaultLimit)) throw new Error("Invalid result limits");
