@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bra1d Ipa</title>
+<style>
+:root{color-scheme:dark;--bg:#090b14;--panel:#111526;--panel2:#171d33;--text:#f4f5ff;--muted:#9ba3bd;--line:#272e49;--accent:#397bff;--purple:#9857ff;--shadow:0 18px 50px #0005}
+[data-theme="light"]{color-scheme:light;--bg:#f4f6fc;--panel:#fff;--panel2:#eef1fb;--text:#171a2a;--muted:#66708a;--line:#dce1f0;--accent:#2868ed;--purple:#8244e8;--shadow:0 14px 40px #26345b18}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#5730a52a,transparent 35%),radial-gradient(ellipse at 0% 20%,#1767ff1c,transparent 30%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);backdrop-filter:blur(16px);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:850;letter-spacing:-.7px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--purple));display:grid;place-items:center;color:white;font-weight:900;box-shadow:0 5px 22px #704cff55}
+.header-right{display:flex;gap:10px;align-items:center}.theme-btn,.secondary{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:11px;cursor:pointer;font-weight:650}
+main{width:min(1120px,90%);margin:52px auto 80px}.hero{text-align:center;margin:0 auto 34px}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid #6f65ff55;border-radius:99px;color:#a994ff;background:#795bff13;font-size:12px;font-weight:750;letter-spacing:1px;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.04;letter-spacing:-2.8px;margin:17px 0 12px}.gradient{background:linear-gradient(100deg,#58a2ff,#a46aff 75%);background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;margin:0}
+.toolbar{display:flex;gap:12px;align-items:center;margin:30px 0 20px;flex-wrap:wrap}.search-wrap{flex:1;min-width:220px;position:relative}.search-wrap span{position:absolute;left:15px;top:11px;color:var(--muted);font-size:19px}.search{width:100%;padding:13px 15px 13px 44px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:13px;outline:none;font:inherit}.search:focus,input:focus,textarea:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px #397bff20}
+select,input,textarea{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}select{cursor:pointer}.count{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.primary{border:0;color:white;background:linear-gradient(110deg,var(--accent),var(--purple));padding:12px 18px;border-radius:12px;font-weight:750;cursor:pointer;box-shadow:0 7px 22px #5a55ff30}.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 0 15px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.4px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:15px}.card{background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--panel2) 45%,var(--panel)));border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:220px;transition:.18s}.card:hover{transform:translateY(-3px);border-color:#657dff88}.app-icon{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#286eff,#9857ff);display:grid;place-items:center;color:white;font-size:18px;font-weight:850;margin-bottom:14px}.card h3{margin:0 0 5px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;flex:1;overflow-wrap:anywhere}.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}.tag{font-size:11px;color:#a994ff;background:#795bff18;border:1px solid #795bff44;border-radius:7px;padding:4px 8px}.download{font-size:13px;color:white;text-decoration:none;background:linear-gradient(110deg,var(--accent),var(--purple));padding:8px 12px;border-radius:9px;font-weight:700}.empty{grid-column:1/-1;text-align:center;padding:48px 20px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+.modal-backdrop{position:fixed;inset:0;background:#03040bcc;display:none;place-items:center;padding:18px;z-index:10}.modal-backdrop.show{display:grid}.modal{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal h2{margin:0;font-size:21px}.close{background:none;border:0;color:var(--muted);font-size:25px;cursor:pointer}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:13px;color:var(--muted);font-weight:650}.field input,.field textarea{width:100%;background:var(--panel2)}.field textarea{resize:vertical;min-height:82px}.hint{font-size:12px;color:var(--muted);margin:5px 0 16px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.status{font-size:12px;color:var(--muted);min-height:18px;margin-top:8px}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:48px}
+@media(max-width:600px){header{padding:0 5%;height:66px}.brand{font-size:18px}.toolbar{align-items:stretch}.count{justify-content:space-between}.toolbar .primary{width:100%}main{margin-top:38px}h1{letter-spacing:-1.8px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">B</div> Bra1d <span class="gradient">Ipa</span></div>
+ <div class="header-right"><button class="theme-btn" id="themeBtn" aria-label="Prepnúť tému">☀️ Light</button></div>
+</header>
+<main>
+ <section class="hero">
+  <div class="eyebrow">✦ IPA library</div>
+  <h1>Discover your next<br><span class="gradient">iOS app.</span></h1>
+  <p>A simple place to discover and download IPA apps.</p>
+ </section>
+ <div class="toolbar">
+  <div class="search-wrap"><span>⌕</span><input id="search" class="search" type="search" placeholder="Search apps..." autocomplete="off"></div>
+  <label class="count">Show
+   <select id="limit"><option>6</option><option selected>9</option><option>12</option><option>24</option><option>48</option></select>
+  </label>
+  <button class="primary" id="openModal">＋ Add IPA</button>
+ </div>
+ <div class="section-head"><h2>Explore apps</h2><span class="muted" id="resultCount">0 apps</span></div>
+ <section class="grid" id="grid" aria-live="polite"></section>
+ <footer>Bra1d Ipa · IPA links are provided by their respective owners. Only download files from sources you trust.</footer>
+</main>
+<div class="modal-backdrop" id="backdrop">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-top"><h2 id="modalTitle">Add a new app</h2><button class="close" id="closeModal" aria-label="Zavrieť">×</button></div>
+  <form id="appForm">
+   <div class="field"><label for="appName">App name</label><input id="appName" maxlength="60" placeholder="e.g. My App" required></div>
+   <div class="field"><label for="appDesc">Description</label><textarea id="appDesc" maxlength="240" placeholder="A short description of the app..."></textarea></div>
+   <div class="field"><label for="appUrl">GitHub link to IPA</label><input id="appUrl" type="url" placeholder="https://github.com/user/repo/releases/download/..." required></div>
+   <p class="hint">Paste a direct link to an IPA file (for example, a GitHub Release asset). A link to the repository page itself may not download the file directly.</p>
+   <div class="status" id="formStatus"></div>
+   <div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button class="primary" type="submit">Add app</button></div>
+  </form>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const starterApps=[
+ {id:'demo1',name:'Example IPA',description:'Sample card. Add your own GitHub link using the Add IPA button.',url:'',demo:true},
+ {id:'demo2',name:'Your next app',description:'Your favorite iOS apps in one place.',url:'',demo:true}
+];
+let apps=[];
+try{apps=JSON.parse(localStorage.getItem('bra1d-ipa-apps')||'[]');if(!Array.isArray(apps))apps=[]}catch{apps=[]}
+function save(){localStorage.setItem('bra1d-ipa-apps',JSON.stringify(apps))}
+function render(){
+ const q=$('search').value.trim().toLowerCase(),limit=Number($('limit').value);
+ const all=[...starterApps,...apps].filter(a=>(a.name+' '+a.description).toLowerCase().includes(q));
+ const shown=all.slice(0,limit);$('resultCount').textContent=`${all.length} ${all.length===1?'app':'apps'}`;
+ $('grid').innerHTML='';
+ if(!shown.length){$('grid').innerHTML='<div class="empty">No apps found.<br>Try another search or add a new IPA.</div>';return}
+ shown.forEach(a=>{
+  const card=document.createElement('article');card.className='card';
+  const icon=document.createElement('div');icon.className='app-icon';icon.textContent=a.name.slice(0,1).toUpperCase();
+  const title=document.createElement('h3');title.textContent=a.name;
+  const desc=document.createElement('p');desc.textContent=a.description||'No description provided.';
+  const bottom=document.createElement('div');bottom.className='card-bottom';
+  const tag=document.createElement('span');tag.className='tag';tag.textContent='IPA FILE';
+  bottom.append(tag);
+  if(a.url){const link=document.createElement('a');link.className='download';link.textContent='↓ Download';link.href=a.url;link.target='_blank';link.rel='noopener noreferrer';bottom.append(link)}
+  else{const label=document.createElement('span');label.className='muted';label.textContent='Demo';bottom.append(label)}
+  card.append(icon,title,desc,bottom);$('grid').append(card);
+ });
+}
+const backdrop=$('backdrop');
+function openModal(){backdrop.classList.add('show');$('appName').focus()}
+function closeModal(){backdrop.classList.remove('show');$('formStatus').textContent=''}
+$('openModal').addEventListener('click',openModal);$('closeModal').addEventListener('click',closeModal);$('cancelModal').addEventListener('click',closeModal);
+backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+$('search').addEventListener('input',render);$('limit').addEventListener('change',render);
+$('appForm').addEventListener('submit',e=>{
+ e.preventDefault();const name=$('appName').value.trim(),description=$('appDesc').value.trim(),url=$('appUrl').value.trim();
+ let parsed;try{parsed=new URL(url)}catch{$('formStatus').textContent='Enter a valid URL.';return}
+ if(parsed.protocol!=='https:'||parsed.hostname!=='github.com'){$('formStatus').textContent='Use a secure HTTPS link from github.com.';return}
+ if(!/\.ipa(?:$|[?#])/i.test(parsed.pathname+parsed.search+parsed.hash)){$('formStatus').textContent='The link should point directly to a .ipa file (for example, a GitHub Release asset).';return}
+ apps.unshift({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,description,url:parsed.href});
+ save();$('appForm').reset();closeModal();render();
+});
+const savedTheme=localStorage.getItem('bra1d-ipa-theme')||'dark';
+function setTheme(theme){document.documentElement.dataset.theme=theme;$('themeBtn').textContent=theme==='dark'?'☀️ Light':'🌙 Dark';localStorage.setItem('bra1d-ipa-theme',theme)}
+setTheme(savedTheme);$('themeBtn').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+render();
+</script>
+</body>
+</html>
