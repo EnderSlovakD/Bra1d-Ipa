@@ -1,1 +1,17 @@
-{"resultLimits":[6,9,12,24,48],"defaultLimit":9}
+{
+  "resultLimits": [
+    6,
+    9,
+    12,
+    24,
+    48
+  ],
+  "defaultLimit": 9,
+  "branding": {
+    "logo": "https://p16-common-sign.tiktokcdn-eu.com/tos-no1a-avt-0068c001-no/11b5dfe5c7ba22bfc94268ff1d99ed44~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=10399&refresh_token=66fa8f49&x-expires=1797966000&x-signature=T%2Bs5opKtXATiOu90O6OyhMYHK3w%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=no1a",
+    "favicon": "https://p16-common-sign.tiktokcdn-eu.com/tos-no1a-avt-0068c001-no/11b5dfe5c7ba22bfc94268ff1d99ed44~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=10399&refresh_token=66fa8f49&x-expires=1797966000&x-signature=T%2Bs5opKtXATiOu90O6OyhMYHK3w%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=no1a",
+    "size": 38,
+    "showTitle": true,
+    "revision": 1797796763617
+  }
+}

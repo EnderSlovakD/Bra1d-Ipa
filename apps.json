@@ -3,18 +3,21 @@
     "platform": "android",
     "name": "Roblox Delta Executor",
     "description": "Delta is a revolutionary new way to experience the world of scripting with its extensive library of features that will make your life easier.",
-    "downloadUrl": "https://delta.filenetwork.vip/file/Delta-2.750.2046-03.apk"
+    "downloadUrl": "https://delta.filenetwork.vip/file/Delta-2.750.2046-03.apk",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Roblox_Corporation_2025_logo.svg/960px-Roblox_Corporation_2025_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
   },
   {
     "platform": "iphone",
     "name": "Roblox Delta Executor",
     "description": "Delta is a revolutionary new way to experience the world of scripting with its extensive library of features that will make your life easier.",
-    "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/IpaFiles/Delta-2.750.2046.ipa"
+    "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/IpaFiles/Delta-2.750.2046.ipa",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Roblox_Corporation_2025_logo.svg/960px-Roblox_Corporation_2025_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
   },
   {
     "platform": "iphone",
     "name": "Husk",
     "description": "Run Android apps from APK files on your iPhone without starting a full Android system.",
-    "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/IpaFiles/Husk.ipa"
+    "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/IpaFiles/Husk.ipa",
+    "logo": "https://github.com/Leviidev/Husk/raw/main/src/app/Husk/Assets.xcassets/AppIcon.appiconset/Icon-Default.png"
   }
 ]
