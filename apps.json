@@ -19,5 +19,12 @@
     "description": "Run Android apps from APK files on your iPhone without starting a full Android system.",
     "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/IpaFiles/Husk.ipa",
     "logo": "https://github.com/Leviidev/Husk/raw/main/src/app/Husk/Assets.xcassets/AppIcon.appiconset/Icon-Default.png"
+  },
+  {
+    "platform": "iphone",
+    "name": "Husk2",
+    "description": "Run Android apps from APK files on your iPhone without starting a full Android system.",
+    "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/IpaFiles/Husk.ipa",
+    "logo": "https://github.com/Leviidev/Husk/raw/main/src/app/Husk/Assets.xcassets/AppIcon.appiconset/Icon-Default.png"
   }
 ]
