@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bra1d Ipa</title>
+<script>try{const t=localStorage.getItem("bra1d-ipa-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
 <style>
 :root{color-scheme:dark;--bg:#090b14;--panel:#111526;--panel2:#171d33;--text:#f4f5ff;--muted:#9ba3bd;--line:#272e49;--accent:#397bff;--purple:#9857ff;--shadow:0 18px 50px #0005}
 [data-theme="light"]{color-scheme:light;--bg:#f4f6fc;--panel:#fff;--panel2:#eef1fb;--text:#171a2a;--muted:#66708a;--line:#dce1f0;--accent:#2868ed;--purple:#8244e8;--shadow:0 14px 40px #26345b18}
@@ -29,47 +30,63 @@ header{height:auto;min-height:76px;padding-top:10px;padding-bottom:10px;gap:12px
 #brand-title{overflow-wrap:anywhere}
 .editor-link{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:420px){header{padding-inline:14px}.brand{font-size:18px;gap:8px}.theme-btn{padding:9px 10px;white-space:nowrap}}
-/* Multi-file download selections. */
-.card{position:relative}
-.app-select{position:absolute;top:17px;right:17px;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;cursor:pointer}
-.app-select input,.bulk-select input{width:18px;height:18px;margin:0;padding:0;accent-color:var(--accent);cursor:pointer}
-.card.is-selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
-.bulk-panel{border:1px solid var(--line);border-radius:13px;background:var(--panel);margin:18px 0;padding:12px 14px}
-.bulk-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.bulk-select{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);font-size:13px;font-weight:650}
-.bulk-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.bulk-actions button{font:inherit;font-weight:700;font-size:13px;padding:8px 12px}
-button:disabled{opacity:.48;cursor:not-allowed;transform:none!important;filter:none!important}
-#bulk-status{font-size:13px;color:var(--muted);margin:10px 0 0}
-#bulk-list{margin-top:12px}
-#bulk-list summary{cursor:pointer;color:var(--muted);font-size:13px}
-#selected-list{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
-.selected-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}
-.selected-name{min-width:0;overflow-wrap:anywhere;flex:1}
-.selected-actions{display:flex;gap:8px;align-items:center;flex:none}
-.remove-selection{border:0;background:transparent;color:var(--muted);font:inherit;padding:5px 8px;cursor:pointer}
-@media(max-width:480px){.bulk-actions{width:100%}.bulk-actions .primary{flex:1}.selected-actions .download{padding:7px 9px}.selected-row{flex-wrap:wrap}.app-select{top:15px;right:15px}}
+/* Accessible theme picker and version selection dialog. */
+.theme-picker{position:relative;flex:none}
+.theme-picker summary{list-style:none;display:flex;align-items:center;gap:8px;white-space:nowrap;user-select:none;font-size:13px}
+.theme-picker summary::-webkit-details-marker{display:none}
+.theme-picker summary::after{content:"⌄";font-size:15px;line-height:1;transition:transform .18s ease}
+.theme-picker[open] summary::after{transform:rotate(180deg)}
+.theme-options{position:absolute;right:0;top:calc(100% + 10px);min-width:170px;padding:6px;display:grid;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);z-index:10;animation:menu-in .16s ease both}
+.theme-option{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid transparent;border-radius:9px;padding:10px 12px;color:var(--text);background:transparent;font:inherit;font-weight:650;cursor:pointer;text-align:left}
+.theme-option:hover{background:var(--panel2)}
+.theme-option[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 15%,var(--panel));border-color:var(--accent)}
+.theme-option .check{color:var(--accent);visibility:hidden;font-weight:900}
+.theme-option[aria-pressed="true"] .check{visibility:visible}
+.version-dialog{width:min(600px,calc(100% - 28px));max-height:calc(100dvh - 34px);padding:0;overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);box-shadow:0 24px 80px #0008}
+.version-dialog[open]{animation:dialog-in .24s cubic-bezier(.2,.8,.2,1) both}
+.version-dialog::backdrop{background:#050714ae;backdrop-filter:blur(5px);animation:fade-in .2s ease both}
+.dialog-inner{padding:23px}
+.dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+.dialog-header h2{margin:0;font-size:22px;letter-spacing:-.4px;line-height:1.2;overflow-wrap:anywhere}
+.dialog-header p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.dialog-close{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;font-size:23px;width:36px;height:36px;flex:none;cursor:pointer;line-height:1}
+.version-list{display:grid;gap:10px}
+.version-row{display:flex;align-items:center;gap:13px;min-height:76px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);animation:row-in .25s ease both}
+.version-row:hover{border-color:var(--accent)}
+.version-icon{width:44px;height:44px;max-width:44px;max-height:44px;flex:none;margin:0;position:relative;overflow:hidden}
+.version-info{flex:1;min-width:0}
+.version-info h3{margin:0;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.version-meta{margin:4px 0 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.version-download{flex:none;padding:10px 13px}
+.card .download{border:0;font-family:inherit;cursor:pointer}
+.card{animation:row-in .28s ease both}
+body,header,.card,.theme-btn,.secondary,.version-row{transition:background-color .22s ease,color .22s ease,border-color .2s ease,transform .18s ease}
+@keyframes menu-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dialog-in{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes row-in{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@media(max-width:420px){.dialog-inner{padding:16px}.version-row{gap:9px;padding:11px 9px}.version-icon{width:38px;height:38px;max-width:38px;max-height:38px}.version-download{padding:9px 10px;font-size:12px}.theme-picker summary{padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head>
 <body>
-<header><div class="brand" aria-label="Bra1d Ipa"><div class="logo" id="brand-logo" aria-hidden="true">B</div><span id="brand-title">Bra1d Ipa</span></div><button class="theme-btn" id="theme">Light mode</button></header>
+<header><div class="brand" aria-label="Bra1d Ipa"><div class="logo" id="brand-logo" aria-hidden="true">B</div><span id="brand-title">Bra1d Ipa</span></div><details class="theme-picker" id="theme-picker">
+<summary class="theme-btn" id="theme-summary">Select theme</summary>
+<div class="theme-options" role="group" aria-label="Color theme">
+<button class="theme-option" type="button" data-theme-value="light" aria-pressed="false"><span>☀ Light mode</span><span class="check" aria-hidden="true">✓</span></button>
+<button class="theme-option" type="button" data-theme-value="dark" aria-pressed="true"><span>☾ Dark mode</span><span class="check" aria-hidden="true">✓</span></button>
+</div></details></header>
 <main>
 <section class="hero"><h1>Mobile app <span class="gradient">library</span></h1><p>Browse IPA files for iPhone and APK files for Android.</p></section>
 <div class="toolbar"><div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" class="search" type="search" aria-label="Search apps" placeholder="Search by name or description"></div>
 <label class="count">Results per page <select id="limit" disabled></select></label></div>
 <div class="controls" role="group" aria-label="Platform"><button class="secondary" data-platform="iphone" aria-pressed="true">iPhone</button><button class="secondary" data-platform="android" aria-pressed="false">Android</button></div>
-<section class="bulk-panel" aria-label="Multiple file downloads">
-<div class="bulk-bar">
-<label class="bulk-select"><input id="select-page" type="checkbox" disabled> Select this page</label>
-<div class="bulk-actions">
-<span id="selected-count" class="muted" role="status">0 selected</span>
-<button type="button" class="secondary" id="clear-selection" disabled>Clear</button>
-<button type="button" class="primary" id="download-selected" disabled>Download selected</button>
-</div>
-</div>
-<p id="bulk-status" role="status" hidden></p>
-<details id="bulk-list" hidden><summary>Selected files</summary><ul id="selected-list"></ul></details>
-</section>
 <div class="section-head"><h2 id="heading">iPhone apps</h2><span class="muted" id="count" role="status">Loading…</span></div>
 <div id="grid" class="grid"></div><noscript>Enable JavaScript to browse the catalog.</noscript>
 <nav id="pager" class="toolbar" aria-label="Result pages" hidden><button class="secondary" id="previous">Previous</button><button class="secondary" id="next">Next</button></nav>
-<footer><a class="editor-link" href="./logos.html">Logo editor</a></footer></main><script src="./branding.js?v=1.2" defer></script><script src="./catalog.js?v=1.3" defer></script></body></html>
+<footer><a class="editor-link" href="./logos.html">Logo editor</a></footer></main>
+<dialog class="version-dialog" id="version-dialog" aria-labelledby="dialog-title">
+<div class="dialog-inner">
+<div class="dialog-header"><div><h2 id="dialog-title">Choose a version</h2><p id="dialog-description"></p></div><button type="button" class="dialog-close" id="dialog-close" aria-label="Close versions" autofocus>×</button></div>
+<div class="version-list" id="version-list"></div>
+</div></dialog>
+<script src="./branding.js?v=1.4" defer></script><script src="./variants.js?v=1.4" defer></script><script src="./catalog.js?v=1.4" defer></script></body></html>

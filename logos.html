@@ -10,15 +10,34 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#5730a52a,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
 header{border-bottom:1px solid var(--line);padding:17px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:20px;font-weight:800;display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--purple));display:grid;place-items:center;color:white;flex:none}
 a{color:inherit;text-underline-offset:4px}main{max-width:980px;width:92%;margin:36px auto 70px}h1{font-size:clamp(28px,5vw,38px);letter-spacing:-1px;margin:0 0 7px}h2{font-size:19px;margin:0 0 17px}p{margin:0 0 15px;color:var(--muted)}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}.panel{padding:21px;background:var(--panel);border:1px solid var(--line);border-radius:17px;min-width:0;box-shadow:0 14px 40px #0002}.full{grid-column:1/-1}.fields{display:grid;gap:12px}.preview{min-height:106px;display:flex;align-items:center;gap:13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:18px;overflow-wrap:anywhere}.preview strong{min-width:0}.icon{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;color:white;font-size:21px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--purple))}.icon{position:relative;overflow:hidden}.icon.has-image{background:transparent}.icon img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:inherit}.brand-icon{width:clamp(20px,var(--logo-size,30px),36px);height:clamp(20px,var(--logo-size,30px),36px);max-width:36px;max-height:36px;border-radius:12px}#app-preview{width:42px;height:42px;max-width:42px;max-height:42px}.favicon-icon{width:32px;height:32px;border-radius:6px;font-size:13px}.tab-preview{min-height:106px}.fake-tab{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:8px;max-width:100%}.fake-tab span{font-size:13px;overflow-wrap:anywhere}.label{display:block;font-weight:650;font-size:13px;margin:0 0 6px}label{min-width:0}select,input{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;width:100%}input[type=range],input[type=checkbox]{accent-color:var(--accent)}input[type=checkbox]{width:auto;margin:0}input[type=file]{font-size:13px}input[type=file]::file-selector-button{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-right:8px;padding:7px;cursor:pointer}.checkbox{display:flex;gap:8px;align-items:center;font-size:14px}.row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}button,.back{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:10px;cursor:pointer;font:inherit;font-weight:650;text-decoration:none}.primary{border:0;background:linear-gradient(110deg,var(--accent),var(--purple));color:#fff}.buttons{display:flex;gap:9px;flex-wrap:wrap;align-items:center}button:disabled,fieldset:disabled{opacity:.55;cursor:not-allowed}fieldset{border:0;margin:0;padding:0;min-width:0}[hidden]{display:none!important}.hint{font-size:13px;color:var(--muted)}.status{margin-top:14px;color:var(--muted);min-height:1.5em}.status.error{color:#ff9b9b}.status.ok{color:#7fe0a2}.notice{border-left:3px solid var(--accent);padding:5px 0 5px 14px;margin:14px 0;color:var(--muted)}.export{display:flex;gap:15px;justify-content:space-between;align-items:center;flex-wrap:wrap}.export p{margin:5px 0 0}.export h2{margin:0}.app-layout{display:grid;grid-template-columns: .7fr 1fr;gap:16px;align-items:start}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:670px){.columns,.app-layout{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:16px}header{padding:12px 14px}.brand{font-size:18px}.back{font-size:13px;padding:9px;white-space:nowrap}main{margin-top:24px}}
+/* Version editor for the app selected above. */
+.variant-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.variant-controls h2{margin:0}
+.variant-list{display:grid;gap:9px}
+.variant-admin-row{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:11px;background:var(--panel2);padding:11px}
+.variant-admin-row .icon,#variant-preview{width:42px;height:42px;max-width:42px;max-height:42px}
+.variant-admin-info{min-width:0;flex:1}
+.variant-admin-info strong,.variant-admin-info small{display:block;overflow-wrap:anywhere}
+.variant-admin-info small{color:var(--muted)}
+.variant-admin-actions{display:flex;flex-wrap:wrap;gap:6px;flex:none}
+.variant-admin-actions button{padding:7px 10px;font-size:13px}
+.variant-form{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:15px;margin-top:12px;display:grid;gap:12px}
+.variant-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.variant-fields .wide{grid-column:1/-1}
+.variant-form .preview{min-height:70px;padding:12px}
+.variant-form-title{font-size:16px;font-weight:700;margin:0}
+#variant-status{margin:10px 0 0;min-height:0}
+@media(max-width:540px){.variant-fields{grid-template-columns:1fr}.variant-fields .wide{grid-column:auto}.variant-admin-row{flex-wrap:wrap}}
 </style>
-<script src="./branding.js?v=1.2" defer></script>
-<script src="./logos.js" defer></script>
+<script src="./branding.js?v=1.4" defer></script>
+<script src="./variants.js?v=1.4" defer></script>
+<script src="./logos.js?v=1.4" defer></script>
 </head>
 <body>
 <header><div class="brand"><div class="mark" aria-hidden="true">B</div>Bra1d Ipa</div><a class="back" href="./index.html">← App library</a></header>
 <main>
 <h1>Logo editor</h1>
-<p>Customize your app icons, header logo and browser tab icon.</p>
+<p>Customize app icons, download versions, header logo and browser tab icon.</p>
 <div class="notice">Changes stay in this editor until you download the JSON files and upload them to your GitHub repository. No GitHub token is needed here.</div>
 <p id="load-status" role="status">Loading current apps and settings…</p>
 <fieldset id="editor-fields" disabled>
@@ -36,6 +55,25 @@ a{color:inherit;text-underline-offset:4px}main{max-width:980px;width:92%;margin:
 <div class="buttons"><button type="button" id="app-remove">Remove logo</button></div>
 </div>
 </div>
+</section>
+<section class="panel full" id="variant-section">
+<div class="variant-controls"><h2>Download versions</h2><button class="primary" type="button" id="variant-add">+ Add version</button></div>
+<p id="variant-app-label"></p>
+<div id="variant-admin-list" class="variant-list"></div>
+<form id="variant-form" class="variant-form" hidden>
+<p id="variant-form-title" class="variant-form-title">Add version</p>
+<div class="variant-fields">
+<label><span class="label">Version name</span><input id="variant-name" type="text" required maxlength="160" placeholder="App name"></label>
+<label><span class="label">Developer</span><input id="variant-developer" type="text" maxlength="160" placeholder="Developer name"></label>
+<label><span class="label">Version number (optional)</span><input id="variant-number" type="text" maxlength="80" placeholder="e.g. 1.0"></label>
+<label class="wide"><span class="label">Download URL or local file name</span><input id="variant-download" type="text" required placeholder="https://… or App.ipa / App.apk"></label>
+<div class="wide preview"><div id="variant-preview" class="icon" aria-hidden="true">?</div><span class="hint">Version logo preview (uses app logo if empty)</span></div>
+<label><span class="label">Upload version logo (optional)</span><input id="variant-file" type="file" accept=".png,.jpg,.jpeg,.webp,.svg,.ico,image/*"></label>
+<label><span class="label">Or image URL (HTTPS)</span><input id="variant-logo-url" type="text" placeholder="https://…"></label>
+</div>
+<div class="buttons"><button type="button" id="variant-remove-logo">Use app logo</button><button type="submit" class="primary" id="variant-save">Save version</button><button type="button" id="variant-cancel">Cancel</button></div>
+</form>
+<p class="status" id="variant-status" role="status"></p>
 </section>
 <section class="panel">
 <h2>Header logo</h2>

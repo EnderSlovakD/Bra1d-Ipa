@@ -5,6 +5,10 @@ let selected = 0;
 let ready = false;
 let pending = 0;
 let appsDirty = false, settingsDirty = false;
+let variantEdit = null;
+let variantLogo = "";
+let variantGeneration = 0;
+let variantPending = false;
 function message(text, type = "") {
   $("status").textContent = text;
   $("status").className = "status " + type;
@@ -19,6 +23,7 @@ function previewApp() {
   $("app-url").value = app?.logo && !app.logo.startsWith("data:") ? app.logo : "";
   displayImage($("app-preview"), app?.logo, (app?.name?.trim()[0] || "?").toUpperCase());
   $("app-image-fields").hidden = !app;
+  renderVersionEditor();
 }
 function previewBrand() {
   displayImage($("brand-preview"), brand.logo, "B");
@@ -126,7 +131,166 @@ for (const kind of ["app", "brand", "favicon"]) {
     assign(kind, "");
   });
 }
-$("app-select").addEventListener("change", () => { selected = Number($("app-select").value); previewApp(); });
+function versionMessage(text, type = "") {
+  $("variant-status").textContent = text;
+  $("variant-status").className = "status " + type;
+}
+function makeNode(tag, className = "", text = "") {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+function renderVersionEditor() {
+  const app = apps[selected];
+  $("variant-section").hidden = !app;
+  if (!app) return;
+  $("variant-app-label").textContent = app.name + " (" + (formats.get(app.platform) || app.platform) + ")";
+  const records = variantRecords(app);
+  $("variant-admin-list").replaceChildren(...records.map((item, index) => {
+    const record = item && typeof item === "object" ? item : {};
+    const name = typeof record.name === "string" && record.name.trim() ? record.name : app.name;
+    const row = makeNode("div", "variant-admin-row");
+    const icon = makeNode("div", "icon", name[0].toUpperCase());
+    icon.setAttribute("aria-hidden", "true");
+    displayImage(icon, imageSource(record.logo) || app.logo, name[0].toUpperCase());
+    const info = makeNode("div", "variant-admin-info");
+    info.append(makeNode("strong", "", name));
+    const meta = [record.developer, record.version].filter(v => typeof v === "string" && v.trim()).join(" · ");
+    info.append(makeNode("small", "", meta || "No developer specified"));
+    if (!downloadHref(app.platform, record)) info.append(makeNode("small", "", "Invalid download link"));
+    const actions = makeNode("div", "variant-admin-actions");
+    const edit = makeNode("button", "", "Edit");
+    edit.type = "button";
+    edit.onclick = () => openVersionForm(index);
+    const remove = makeNode("button", "", "Remove");
+    remove.type = "button";
+    remove.disabled = records.length <= 1;
+    remove.onclick = () => {
+      if (variantEdit) { versionMessage("Save or cancel the open version before removing another.", "error"); return; }
+      const updated = variantRecords(app).filter((_, i) => i !== index);
+      if (!updated.length) return;
+      app.variants = updated;
+      appsDirty = true;
+      renderVersionEditor();
+      versionMessage("Version removed. Export apps.json to publish.", "ok");
+    };
+    actions.append(edit, remove);
+    row.append(icon, info, actions);
+    return row;
+  }));
+}
+function refreshVersionLogo() {
+  const app = apps[selected];
+  const name = $("variant-name").value.trim() || app?.name || "?";
+  const typed = $("variant-logo-url").value.trim();
+  const logo = typed ? imageSource(typed) : variantLogo;
+  displayImage($("variant-preview"), logo || app?.logo, name[0].toUpperCase());
+}
+function openVersionForm(index) {
+  if (variantEdit) { versionMessage("Save or cancel the open version first.", "error"); return; }
+  const app = apps[selected];
+  if (!app) return;
+  const item = index === null ? {} : variantRecords(app)[index] || {};
+  variantEdit = { app, index, record: typeof item === "object" ? item : {} };
+  variantGeneration++;
+  variantLogo = imageSource(item.logo) || "";
+  $("variant-form-title").textContent = index === null ? "Add version" : "Edit version";
+  $("variant-name").value = typeof item.name === "string" ? item.name : app.name;
+  $("variant-developer").value = typeof item.developer === "string" ? item.developer : "";
+  $("variant-number").value = typeof item.version === "string" ? item.version : "";
+  $("variant-download").value = typeof item.downloadUrl === "string" ? item.downloadUrl : (typeof item.file === "string" ? item.file : "");
+  $("variant-logo-url").value = variantLogo && !variantLogo.startsWith("data:") ? variantLogo : "";
+  $("variant-file").value = "";
+  $("variant-form").hidden = false;
+  versionMessage("");
+  refreshVersionLogo();
+  $("variant-name").focus();
+}
+function closeVersionForm() {
+  variantEdit = null;
+  variantGeneration++;
+  variantLogo = "";
+  $("variant-form").hidden = true;
+}
+$("variant-add").onclick = () => openVersionForm(null);
+$("variant-cancel").onclick = () => { closeVersionForm(); versionMessage(""); };
+$("variant-name").addEventListener("input", refreshVersionLogo);
+$("variant-logo-url").addEventListener("input", () => { variantGeneration++; refreshVersionLogo(); });
+$("variant-remove-logo").onclick = () => { variantGeneration++; variantLogo = ""; $("variant-logo-url").value = ""; refreshVersionLogo(); };
+$("variant-file").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file || !variantEdit || variantPending) return;
+  const generation = ++variantGeneration;
+  variantPending = true;
+  $("variant-save").disabled = true;
+  busy(true);
+  versionMessage("Preparing version logo…");
+  try {
+    const source = await rasterize(file, 512);
+    if (variantEdit && generation === variantGeneration) {
+      variantLogo = source;
+      $("variant-logo-url").value = "";
+      refreshVersionLogo();
+      versionMessage("Logo ready.", "ok");
+    }
+  } catch (error) {
+    if (generation === variantGeneration) versionMessage(error.message || "Could not read the logo.", "error");
+  } finally {
+    event.target.value = "";
+    variantPending = false;
+    $("variant-save").disabled = false;
+    busy(false);
+  }
+});
+$("variant-form").addEventListener("submit", event => {
+  event.preventDefault();
+  if (!variantEdit || variantPending) return;
+  const app = apps[selected];
+  if (app !== variantEdit.app) return;
+  const name = $("variant-name").value.trim();
+  const developer = $("variant-developer").value.trim();
+  const version = $("variant-number").value.trim();
+  const download = $("variant-download").value.trim();
+  const typedLogo = $("variant-logo-url").value.trim();
+  if (!name) { versionMessage("Enter a version name.", "error"); return; }
+  const item = { ...variantEdit.record, name };
+  delete item.file; delete item.downloadUrl; delete item.logo; delete item.developer; delete item.version;
+  if (/^https:\/\//i.test(download)) item.downloadUrl = download;
+  else item.file = download;
+  if (!downloadHref(app.platform, item)) {
+    versionMessage("Enter a valid HTTPS download link or a " + (formats.get(app.platform) || "package") + " file name.", "error"); return;
+  }
+  if (developer) item.developer = developer;
+  if (version) item.version = version;
+  if (typedLogo) {
+    const source = imageSource(typedLogo);
+    if (!source || (!source.startsWith("https:") && !source.startsWith("./"))) {
+      versionMessage("Enter a valid HTTPS image URL or upload the logo.", "error"); return;
+    }
+    item.logo = source;
+  } else if (variantLogo && !variantLogo.startsWith("https:") && !variantLogo.startsWith("./")) {
+    item.logo = variantLogo;
+  }
+  const records = [...variantRecords(app)];
+  if (variantEdit.index === null) records.push(item);
+  else records[variantEdit.index] = item;
+  app.variants = records;
+  appsDirty = true;
+  closeVersionForm();
+  renderVersionEditor();
+  versionMessage("Version saved. Download apps.json to publish.", "ok");
+});
+$("app-select").addEventListener("change", () => {
+  if (variantEdit) {
+    $("app-select").value = String(selected);
+    versionMessage("Save or cancel the open version before switching apps.", "error");
+    return;
+  }
+  selected = Number($("app-select").value);
+  versionMessage("");
+  previewApp();
+});
 $("brand-size").addEventListener("input", () => {
   brand.size = Number($("brand-size").value);
   $("brand-size-value").textContent = brand.size + " px";
@@ -149,10 +313,10 @@ function downloadJson(name, data) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   message(name + " downloaded. Upload it to GitHub to publish.", "ok");
 }
-$("save-apps").addEventListener("click", () => { if (!ready || pending) return; downloadJson("apps.json", apps); appsDirty = false; });
+$("save-apps").addEventListener("click", () => { if (!ready || pending) return; if (variantEdit) { versionMessage("Save or cancel the open version first.", "error"); message("Save or cancel the open version before exporting apps.json.", "error"); return; } downloadJson("apps.json", apps); appsDirty = false; });
 $("save-settings").addEventListener("click", () => { if (!ready || pending) return; downloadJson("settings.json", { ...settings, branding: { ...settings.branding, ...brand } }); settingsDirty = false; });
 window.addEventListener("beforeunload", event => {
-  if (appsDirty || settingsDirty || pending) { event.preventDefault(); event.returnValue = ""; }
+  if (appsDirty || settingsDirty || pending || variantEdit) { event.preventDefault(); event.returnValue = ""; }
 });
 async function initialize() {
   try {

@@ -1,11 +1,7 @@
 const byId = id => document.getElementById(id);
-const formats = new Map([["iphone", "IPA"], ["android", "APK"]]);
 let platform = "iphone";
 let catalog = null;
 let page = 0;
-const selectedApps = new Set();
-// The selection survives search, platform changes and pagination.
-let visibleApps = [];
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -14,113 +10,51 @@ function element(tag, className, text) {
   return node;
 }
 
-function downloadHref(app) {
-  const format = formats.get(app?.platform);
-  if (!format) return null;
-  if (app.downloadUrl !== undefined) {
-    try {
-      const url = new URL(app.downloadUrl);
-      if (url.protocol === "https:" && !url.username && !url.password) return url.href;
-    } catch {}
-    return null;
-  }
-  if (typeof app.file === "string" && /^[a-z0-9][a-z0-9._ -]*$/i.test(app.file) &&
-      app.file.toUpperCase().endsWith("." + format)) {
-    return "./apps/" + app.platform + "/" + encodeURIComponent(app.file);
-  }
-  return null;
-}
-
 function validApp(app) {
   return typeof app?.name === "string" && app.name.trim() &&
-    typeof app.description === "string" && downloadHref(app) !== null;
+    typeof app.description === "string" && downloadOptions(app).length > 0;
 }
 
-function formatOf(app) { return formats.get(app.platform); }
-
-function makeDownloadLink(app, text, bulk = false) {
-  const format = formatOf(app);
-  const link = element("a", "download", text);
-  link.href = downloadHref(app);
-  if (!app.downloadUrl) link.download = app.file;
-  if (bulk) {
-    // Cross-origin download attributes can be ignored by browsers. Keep the
-    // catalog open if an external server sends the user to a download page.
-    link.download = !app.downloadUrl ? app.file : "";
-    if (new URL(link.href, document.baseURI).origin !== location.origin) {
+const versionDialog = byId("version-dialog");
+let previousFocus = null;
+function showVersions(app, trigger) {
+  const options = downloadOptions(app);
+  byId("dialog-title").textContent = app.name;
+  byId("dialog-description").textContent = "Choose a version · " + formats.get(app.platform);
+  const rows = options.map((option, index) => {
+    const row = element("div", "version-row", "");
+    row.style.animationDelay = Math.min(index, 6) * 35 + "ms";
+    const icon = element("div", "app-icon version-icon", option.name[0].toUpperCase());
+    icon.setAttribute("aria-hidden", "true");
+    displayImage(icon, option.logo, option.name[0].toUpperCase());
+    const info = element("div", "version-info", "");
+    info.append(element("h3", "", option.name));
+    const meta = [option.developer, option.version].filter(Boolean).join(" · ");
+    if (meta) info.append(element("p", "version-meta", meta));
+    const link = element("a", "download version-download", "Download");
+    link.href = option.href;
+    if (option.file) link.download = option.file;
+    if (new URL(option.href, document.baseURI).origin !== location.origin) {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
     }
-  }
-  link.setAttribute("aria-label", "Download " + app.name + " (" + format + ")");
-  return link;
-}
-
-function updateSelection() {
-  const count = selectedApps.size;
-  byId("selected-count").textContent = count + " selected";
-  byId("clear-selection").disabled = count === 0;
-  byId("download-selected").disabled = count === 0;
-  byId("bulk-list").hidden = count === 0;
-  if (count === 0) byId("bulk-list").open = false;
-  const pageCount = visibleApps.filter(app => selectedApps.has(app)).length;
-  const toggle = byId("select-page");
-  toggle.disabled = visibleApps.length === 0;
-  toggle.checked = visibleApps.length > 0 && pageCount === visibleApps.length;
-  toggle.indeterminate = pageCount > 0 && pageCount < visibleApps.length;
-
-  const rows = [...selectedApps].map(app => {
-    const row = element("li", "selected-row", "");
-    const name = element("span", "selected-name", app.name + " (" + formatOf(app) + ")");
-    const actions = element("div", "selected-actions", "");
-    const remove = element("button", "remove-selection", "Remove");
-    remove.type = "button";
-    remove.setAttribute("aria-label", "Remove " + app.name + " (" + formatOf(app) + ") from selection");
-    remove.onclick = () => { selectedApps.delete(app); clearBulkMessage(); render(); };
-    actions.append(makeDownloadLink(app, "Download", true), remove);
-    row.append(name, actions);
+    link.setAttribute("aria-label", "Download " + option.name + (option.developer ? " by " + option.developer : ""));
+    row.append(icon, info, link);
     return row;
   });
-  byId("selected-list").replaceChildren(...rows);
+  byId("version-list").replaceChildren(...rows);
+  previousFocus = trigger;
+  versionDialog.showModal();
+  byId("dialog-close").focus();
 }
-
-function clearBulkMessage() {
-  byId("bulk-status").hidden = true;
-  byId("bulk-status").textContent = "";
-}
-
-byId("select-page").addEventListener("change", () => {
-  const select = byId("select-page").checked;
-  for (const app of visibleApps) {
-    if (select) selectedApps.add(app);
-    else selectedApps.delete(app);
+byId("dialog-close").onclick = () => versionDialog.close();
+versionDialog.addEventListener("click", event => {
+  if (event.target === versionDialog) {
+    const r = versionDialog.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) versionDialog.close();
   }
-  clearBulkMessage();
-  render();
 });
-byId("clear-selection").onclick = () => {
-  selectedApps.clear();
-  clearBulkMessage();
-  render();
-};
-byId("download-selected").onclick = () => {
-  if (!selectedApps.size) return;
-  const files = [...selectedApps];
-  byId("bulk-list").open = true;
-  // Trigger the original download links during the user's explicit click.
-  // Browsers may require approval for multiple downloads or block new tabs.
-  // The selected-file list remains available as a manual fallback.
-  const links = files.map(app => makeDownloadLink(app, "Download", true));
-  for (const link of links) {
-    link.hidden = true;
-    document.body.append(link);
-    link.click();
-    link.remove();
-  }
-  const status = byId("bulk-status");
-  status.textContent = "Requested " + files.length + " downloads. If your browser blocks any, allow multiple downloads or use the individual links below.";
-  status.hidden = false;
-};
+versionDialog.addEventListener("close", () => { previousFocus?.focus(); previousFocus = null; });
 
 function card(app) {
   const format = formats.get(app.platform);
@@ -129,23 +63,13 @@ function card(app) {
   icon.setAttribute("aria-hidden", "true");
   displayImage(icon, app.logo, app.name.trim()[0].toUpperCase());
   const bottom = element("div", "card-bottom", "");
-  const link = makeDownloadLink(app, "Download");
-  const selectLabel = element("label", "app-select", "");
-  const checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
-  checkbox.checked = selectedApps.has(app);
-  checkbox.setAttribute("aria-label", "Select " + app.name + " (" + format + ")");
-  article.classList.toggle("is-selected", checkbox.checked);
-  checkbox.addEventListener("change", () => {
-    if (checkbox.checked) selectedApps.add(app);
-    else selectedApps.delete(app);
-    article.classList.toggle("is-selected", checkbox.checked);
-    clearBulkMessage();
-    updateSelection();
-  });
-  selectLabel.append(checkbox, element("span", "", "Select"));
-  bottom.append(element("span", "tag", format), link);
-  article.append(selectLabel, icon, element("h3", "", app.name), element("p", "", app.description), bottom);
+  const button = element("button", "download", "Download");
+  button.type = "button";
+  button.setAttribute("aria-label", "Choose download version for " + app.name + " (" + format + ")");
+  button.setAttribute("aria-haspopup", "dialog");
+  button.onclick = () => showVersions(app, button);
+  bottom.append(element("span", "tag", format), button);
+  article.append(icon, element("h3", "", app.name), element("p", "", app.description), bottom);
   return article;
 }
 
@@ -159,9 +83,8 @@ function render() {
   const limit = Number(byId("limit").value);
   const start = page * limit;
   const visible = matches.slice(start, start + limit);
-  visibleApps = visible;
   byId("count").textContent = matches.length ? (start + 1) + "–" + (start + visible.length) + " of " + matches.length : "0 apps";
-  byId("grid").replaceChildren(...visible.map(card));
+  byId("grid").replaceChildren(...visible.map((app, index) => {const node=card(app);node.style.animationDelay=Math.min(index,8)*28+"ms";return node;}));
   if (!visible.length) {
     const message = query ? "No matching apps. Try another search." : "No " + title + " apps have been published yet.";
     byId("grid").append(element("p", "empty", message));
@@ -169,7 +92,6 @@ function render() {
   byId("pager").hidden = matches.length <= limit;
   byId("previous").disabled = page === 0;
   byId("next").disabled = start + limit >= matches.length;
-  updateSelection();
 }
 
 function resetPage() { page = 0; render(); }
@@ -193,18 +115,31 @@ for (const button of platforms) {
   };
 }
 
-function setTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  byId("theme").textContent = theme === "dark" ? "Light mode" : "Dark mode";
+const themePicker = byId("theme-picker");
+const themeOptions = document.querySelectorAll("[data-theme-value]");
+function setTheme(theme, save = false) {
+  const chosen = theme === "light" ? "light" : "dark";
+  document.documentElement.dataset.theme = chosen;
+  for (const option of themeOptions) option.setAttribute("aria-pressed", String(option.dataset.themeValue === chosen));
+  if (save) {
+    try { localStorage.setItem("bra1d-ipa-theme", chosen); } catch {}
+  }
 }
 let initialTheme = "dark";
-try { if (localStorage.getItem("bra1d-ipa-theme") === "light") initialTheme = "light"; } catch {}
+try { initialTheme = localStorage.getItem("bra1d-ipa-theme") || "dark"; } catch {}
 setTheme(initialTheme);
-byId("theme").onclick = () => {
-  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  setTheme(theme);
-  try { localStorage.setItem("bra1d-ipa-theme", theme); } catch {}
-};
+for (const option of themeOptions) {
+  option.onclick = () => setTheme(option.dataset.themeValue, true);
+}
+document.addEventListener("click", event => {
+  if (themePicker.open && !themePicker.contains(event.target)) themePicker.open = false;
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && themePicker.open) {
+    themePicker.open = false;
+    byId("theme-summary").focus();
+  }
+});
 
 async function load() {
   try {
