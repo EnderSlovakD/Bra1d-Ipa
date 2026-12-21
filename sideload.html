@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to sideload an IPA · Bra1d Ipa</title>
+<script>try{const t=localStorage.getItem("bra1d-ipa-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
+<style>
+:root{color-scheme:dark;--bg:#090b14;--panel:#111526;--panel2:#171d33;--text:#f4f5ff;--muted:#a9b0c7;--line:#272e49;--accent:#397bff;--purple:#9857ff;--link:#91b5ff;--warning:#ffd590;--warning-bg:#dca73713;--shadow:0 18px 50px #0005}
+[data-theme="light"]{color-scheme:light;--bg:#f4f6fc;--panel:#fff;--panel2:#eef1fb;--text:#171a2a;--muted:#58637a;--line:#dce1f0;--accent:#2868ed;--purple:#8244e8;--link:#2258cc;--warning:#795100;--warning-bg:#e9a32614;--shadow:0 14px 40px #26345b18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% -10%,#5730a52a,transparent 35%),radial-gradient(ellipse at 0% 20%,#1767ff1c,transparent 30%),var(--bg);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:76px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{display:flex;gap:10px;align-items:center;font-size:20px;font-weight:850;min-width:0}.logo{width:clamp(20px,var(--logo-size,30px),36px);height:clamp(20px,var(--logo-size,30px),36px);max-width:36px;max-height:36px;flex:none;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:10px;color:white;background:linear-gradient(135deg,var(--accent),var(--purple))}.logo.has-image{background:transparent}.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#brand-title{overflow-wrap:anywhere}[hidden]{display:none!important}.back,.action{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);font-size:13px;font-weight:750;padding:10px 14px;background:var(--panel2)}.action{border:0;background:linear-gradient(110deg,var(--accent),var(--purple));color:white;padding:11px 16px}
+.back:hover{border-color:var(--accent)}.action:hover{filter:brightness(1.1);transform:translateY(-1px)}
+main{max-width:960px;width:92%;margin:42px auto 70px}.hero h1{font-size:clamp(34px,6vw,48px);letter-spacing:-1.6px;line-height:1.12;margin:0 0 12px}.hero p{margin:0 0 22px;color:var(--muted);max-width:750px;font-size:16px}.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 24px}.tabs a{border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;padding:10px 15px;border-radius:10px;font-weight:650;font-size:14px}.tabs a:hover{border-color:var(--accent)}
+.panel{border:1px solid var(--line);background:var(--panel);border-radius:17px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}.panel h2{margin:0 0 12px;font-size:22px;letter-spacing:-.4px}.panel h3{margin:18px 0 8px;font-size:16px}.sub{color:var(--muted);font-size:14px;margin:0 0 16px}.method-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;margin-bottom:12px}.method-head h2{margin:0}.method-head .sub{margin:5px 0 0}
+ol.steps{padding:0;margin:13px 0 0;list-style:none;counter-reset:step;display:grid;gap:12px}ol.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;counter-increment:step}ol.steps li::before{content:counter(step);width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--panel2);color:var(--text);border:1px solid var(--line)}.step-copy strong{display:block;color:var(--text);font-size:14px;line-height:1.5;margin:2px 0 3px}.step-copy p{color:var(--muted);font-size:14px;margin:0;line-height:1.6}
+.notice{color:var(--warning);background:var(--warning-bg);padding:13px 14px;border:1px solid color-mix(in srgb,var(--warning) 35%,transparent);border-radius:11px;margin:15px 0 0;font-size:13px}.notice strong{color:inherit}.note{font-size:13px;color:var(--muted);margin:14px 0 0}
+a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}footer{color:var(--muted);font-size:13px;line-height:1.8;margin-top:24px}.footer-links{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.hero,.panel{animation:appear .24s ease both}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:540px){main{margin-top:27px}.panel{padding:16px}.brand{font-size:17px}.back{padding:9px 10px}.method-head{display:grid;justify-content:stretch}.method-head .action{justify-self:start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script src="./branding.js?v=1.5" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded",async()=>{try{applyBranding(await readCatalogFile("settings.json"))}catch{}});
+</script>
+</head>
+<body>
+<header><div class="brand" aria-label="Bra1d Ipa"><div class="logo" id="brand-logo" aria-hidden="true">B</div><span id="brand-title">Bra1d Ipa</span></div><a class="back" href="./index.html">← App library</a></header>
+<main>
+<section class="hero"><h1>How to sideload an IPA</h1><p>An IPA is an iPhone or iPad app package. Downloading it is only the first step; the app must also be signed and installed using an authorized method.</p></section>
+<nav class="tabs" aria-label="Tutorial sections"><a href="#download">Download the IPA</a><a href="#applejr">AppleJR (iPhone)</a><a href="#sideloadly">Sideloadly (PC / Mac)</a></nav>
+<section id="download" class="panel">
+<h2>Download an IPA</h2>
+<ol class="steps">
+<li><div class="step-copy"><strong>Choose your app</strong><p>Open the iPhone tab in the Bra1d app library and press Download. If several versions are offered, pick the one you want.</p></div></li>
+<li><div class="step-copy"><strong>Save the .ipa file</strong><p>On iPhone, confirm the Safari download and find the file in Files → Downloads. On your computer, look in your Downloads folder.</p></div></li>
+<li><div class="step-copy"><strong>Choose an installation method</strong><p>Use a trusted, authorized signing method. Downloading or tapping the IPA alone does not install the app.</p></div></li>
+</ol>
+</section>
+<section id="applejr" class="panel">
+<div class="method-head"><div><h2>AppleJR</h2><p class="sub">Third-party web signer · iPhone / iPad</p></div><a class="action" href="https://applejr.net/" target="_blank" rel="noopener noreferrer">Open AppleJR ↗</a></div>
+<ol class="steps">
+<li><div class="step-copy"><strong>Open the website</strong><p>Visit AppleJR in Safari and locate its IPA Signer section.</p></div></li>
+<li><div class="step-copy"><strong>Select the IPA</strong><p>Choose Upload IPA and select your downloaded package from Files. Upload only an app you have permission to distribute; the file goes to a third-party service.</p></div></li>
+<li><div class="step-copy"><strong>Check the signing identity</strong><p>Use only a valid signing certificate that you are authorized to use. If no such certificate is offered, stop and use the Sideloadly method instead.</p></div></li>
+<li><div class="step-copy"><strong>Sign and install</strong><p>If authorized signing is available, choose Sign IPA, wait for the result, and select Install IPA when ready. Confirm only if the expected app and developer are shown.</p></div></li>
+</ol>
+<div class="notice"><strong>Important:</strong> AppleJR currently requests a third-party DNS configuration profile for its signer. A DNS profile can affect your network traffic. Do not install an unfamiliar profile or certificate or try to bypass iOS verification. If the signer requires one, use the computer method below instead. Apple enterprise certificates are intended for an organization's authorized internal apps.</div>
+</section>
+<section id="sideloadly" class="panel">
+<div class="method-head"><div><h2>Sideloadly</h2><p class="sub">Windows / macOS · your own Apple Account</p></div><a class="action" href="https://sideloadly.io/" target="_blank" rel="noopener noreferrer">Open Sideloadly ↗</a></div>
+<ol class="steps">
+<li><div class="step-copy"><strong>Install Sideloadly</strong><p>Download it from its official website. On Windows, follow the site's prerequisite instructions for the web versions of iTunes and iCloud if required.</p></div></li>
+<li><div class="step-copy"><strong>Connect your iPhone</strong><p>Plug it into your own trusted computer with a USB cable and approve the Trust This Computer prompt on your iPhone.</p></div></li>
+<li><div class="step-copy"><strong>Load your IPA</strong><p>Open Sideloadly, choose your connected device, and drag the IPA into the app.</p></div></li>
+<li><div class="step-copy"><strong>Sign with your Apple Account</strong><p>Use your own Apple Account in the Sideloadly desktop app and start the installation. Complete the authentication prompts if needed. Never provide your account credentials to this app library or an unfamiliar website.</p></div></li>
+<li><div class="step-copy"><strong>Open the installed app</strong><p>If your device requires Developer Mode, follow Apple's instructions under Settings → Privacy &amp; Security → Developer Mode. This reduces device security; enable it only for apps you trust. If asked to trust a developer, verify that it is your own expected signing identity.</p></div></li>
+<li><div class="step-copy"><strong>Refresh when needed</strong><p>Apps signed with a free Apple Account typically expire after seven days. Re-sign with the same account or follow Sideloadly's instructions for automatic refreshing.</p></div></li>
+</ol>
+<p class="note">Only install software from developers you trust, and keep a backup of important data. Never disable verification to make an app run.</p>
+</section>
+<footer>Further help
+<div class="footer-links"><a href="https://sideloadly.io/faq" target="_blank" rel="noopener noreferrer">Sideloadly FAQ</a><a href="https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device" target="_blank" rel="noopener noreferrer">Apple Developer Mode</a><a href="https://support.apple.com/en-us/118254" target="_blank" rel="noopener noreferrer">Apple: trusted enterprise apps</a></div>
+</footer>
+</main>
+</body>
+</html>

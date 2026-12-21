@@ -113,6 +113,8 @@ const platforms = document.querySelectorAll("[data-platform]");
 let platformChosen = false;
 function selectPlatform(value) {
   platform = value;
+  const help = byId("ipa-help");
+  if (help) help.hidden = value !== "iphone";
   for (const button of platforms) {
     button.setAttribute("aria-pressed", String(button.dataset.platform === value));
   }
