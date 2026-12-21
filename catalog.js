@@ -153,7 +153,7 @@ document.addEventListener("keydown", event => {
 
 async function load() {
   try {
-    const [apps, settings] = await Promise.all([readCatalogFile("apps.json"), readCatalogFile("settings.json")]);
+    const [apps, settings] = await Promise.all([readAppsCatalog(), readCatalogFile("settings.json")]);
     if (!Array.isArray(apps) || !apps.every(validApp)) throw new Error("Invalid catalog");
     applyBranding(settings);
     const limits = settings.resultLimits;

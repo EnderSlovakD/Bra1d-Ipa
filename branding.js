@@ -73,9 +73,39 @@ function applyBranding(settings) {
 }
 
 // Current deployment uses the repository root; legacy json/ is supported.
-async function readCatalogFile(file) {
+async function readCatalogFile(file, optional = false) {
   let response = await fetch("./" + file, { cache: "no-cache" });
   if (response.status === 404) response = await fetch("./json/" + file, { cache: "no-cache" });
+  if (optional && response.status === 404) return null;
   if (!response.ok) throw new Error("Could not load " + file);
-  return response.json();
+  const data = await response.json();
+  if (optional && data === null) throw new Error("Invalid " + file);
+  return data;
+}
+
+const platformFiles = { android: "android_apps.json", iphone: "iphone_apps.json" };
+function platformEntries(items, platform) {
+  if (!Array.isArray(items) || !items.every(app => app && typeof app === "object" &&
+    !Array.isArray(app) && (app.platform === undefined || app.platform === platform))) {
+    throw new Error("Invalid " + platformFiles[platform]);
+  }
+  return items.map(app => ({ ...app, platform }));
+}
+
+async function readAppsCatalog() {
+  const [android, iphone] = await Promise.all([
+    readCatalogFile(platformFiles.android, true),
+    readCatalogFile(platformFiles.iphone, true)
+  ]);
+  if (android === null && iphone === null) {
+    // Migrate old projects before the two new files have been uploaded.
+    const legacy = await readCatalogFile("apps.json");
+    if (!Array.isArray(legacy) || !legacy.every(app => app && typeof app === "object" &&
+      (app.platform === "android" || app.platform === "iphone"))) throw new Error("Invalid legacy apps.json");
+    return legacy;
+  }
+  if (android === null || iphone === null) {
+    throw new Error("Both android_apps.json and iphone_apps.json must be uploaded together.");
+  }
+  return [...platformEntries(android, "android"), ...platformEntries(iphone, "iphone")];
 }

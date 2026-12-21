@@ -29,16 +29,16 @@ a{color:inherit;text-underline-offset:4px}main{max-width:980px;width:92%;margin:
 #variant-status{margin:10px 0 0;min-height:0}
 @media(max-width:540px){.variant-fields{grid-template-columns:1fr}.variant-fields .wide{grid-column:auto}.variant-admin-row{flex-wrap:wrap}}
 </style>
-<script src="./branding.js?v=1.4" defer></script>
+<script src="./branding.js?v=1.5" defer></script>
 <script src="./variants.js?v=1.4" defer></script>
-<script src="./logos.js?v=1.4" defer></script>
+<script src="./logos.js?v=1.5" defer></script>
 </head>
 <body>
 <header><div class="brand"><div class="mark" aria-hidden="true">B</div>Bra1d Ipa</div><a class="back" href="./index.html">← App library</a></header>
 <main>
 <h1>Logo editor</h1>
 <p>Customize app icons, download versions, header logo and browser tab icon.</p>
-<div class="notice">Changes stay in this editor until you download the JSON files and upload them to your GitHub repository. No GitHub token is needed here.</div>
+<div class="notice">Changes stay in this editor until you export the corresponding platform JSON or settings file and upload it to your GitHub repository. No GitHub token is needed here.</div>
 <p id="load-status" role="status">Loading current apps and settings…</p>
 <fieldset id="editor-fields" disabled>
 <div class="columns">
@@ -97,7 +97,7 @@ a{color:inherit;text-underline-offset:4px}main{max-width:980px;width:92%;margin:
 </div>
 </section>
 <section class="panel full">
-<div class="export"><div><h2>Save your changes</h2><p>Download both files and upload them to the root of your GitHub repository.</p></div><div class="buttons"><button class="primary" type="button" id="save-apps">Download apps.json</button><button class="primary" type="button" id="save-settings">Download settings.json</button></div></div>
+<div class="export"><div><h2>Save your changes</h2><p>Download the changed platform JSON and/or settings, then upload to the root of your GitHub repository.</p></div><div class="buttons"><button class="primary" type="button" id="save-apps-android">Download android_apps.json</button><button class="primary" type="button" id="save-apps-iphone">Download iphone_apps.json</button><button class="primary" type="button" id="save-settings">Download settings.json</button></div></div>
 <p class="status" id="status" role="status" aria-live="polite"></p>
 </section>
 </div>

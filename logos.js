@@ -4,7 +4,8 @@ let apps = [], settings = {}, brand = readBranding({});
 let selected = 0;
 let ready = false;
 let pending = 0;
-let appsDirty = false, settingsDirty = false;
+const dirtyPlatforms = new Set();
+let settingsDirty = false;
 let variantEdit = null;
 let variantLogo = "";
 let variantGeneration = 0;
@@ -13,9 +14,11 @@ function message(text, type = "") {
   $("status").textContent = text;
   $("status").className = "status " + type;
 }
-function editFlag(kind) {
-  if (kind === "app") appsDirty = true;
-  else settingsDirty = true;
+function editFlag(kind, index = selected) {
+  if (kind === "app") {
+    const platform = apps[index]?.platform;
+    if (platform) dirtyPlatforms.add(platform);
+  } else settingsDirty = true;
 }
 function previewApp() {
   const app = apps[selected];
@@ -48,7 +51,7 @@ function assign(kind, value, index = selected) {
     brand.revision = Date.now();
     previewBrand();
   }
-  editFlag(kind);
+  editFlag(kind, index);
   message("Preview updated. Download the matching JSON file to publish this change.", "ok");
 }
 const accepted = /\.(png|jpe?g|webp|svg|ico)$/i;
@@ -73,7 +76,8 @@ async function rasterize(file, size) {
 }
 function busy(value) {
   pending += value ? 1 : -1;
-  $("save-apps").disabled = pending > 0;
+  $("save-apps-android").disabled = pending > 0;
+  $("save-apps-iphone").disabled = pending > 0;
   $("save-settings").disabled = pending > 0;
 }
 const generations = { app: new Map(), brand: 0, favicon: 0 };
@@ -171,9 +175,9 @@ function renderVersionEditor() {
       const updated = variantRecords(app).filter((_, i) => i !== index);
       if (!updated.length) return;
       app.variants = updated;
-      appsDirty = true;
+      dirtyPlatforms.add(app.platform);
       renderVersionEditor();
-      versionMessage("Version removed. Export apps.json to publish.", "ok");
+      versionMessage("Version removed. Export the platform JSON to publish.", "ok");
     };
     actions.append(edit, remove);
     row.append(icon, info, actions);
@@ -276,10 +280,10 @@ $("variant-form").addEventListener("submit", event => {
   if (variantEdit.index === null) records.push(item);
   else records[variantEdit.index] = item;
   app.variants = records;
-  appsDirty = true;
+  dirtyPlatforms.add(app.platform);
   closeVersionForm();
   renderVersionEditor();
-  versionMessage("Version saved. Download apps.json to publish.", "ok");
+  versionMessage("Version saved. Download the platform JSON to publish.", "ok");
 });
 $("app-select").addEventListener("change", () => {
   if (variantEdit) {
@@ -313,15 +317,26 @@ function downloadJson(name, data) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   message(name + " downloaded. Upload it to GitHub to publish.", "ok");
 }
-$("save-apps").addEventListener("click", () => { if (!ready || pending) return; if (variantEdit) { versionMessage("Save or cancel the open version first.", "error"); message("Save or cancel the open version before exporting apps.json.", "error"); return; } downloadJson("apps.json", apps); appsDirty = false; });
+for (const platform of ["android", "iphone"]) {
+  $("save-apps-" + platform).addEventListener("click", () => {
+    if (!ready || pending) return;
+    if (variantEdit) {
+      versionMessage("Save or cancel the open version first.", "error");
+      message("Save or cancel the open version before exporting.", "error");
+      return;
+    }
+    downloadJson(platformFiles[platform], apps.filter(app => app.platform === platform));
+    dirtyPlatforms.delete(platform);
+  });
+}
 $("save-settings").addEventListener("click", () => { if (!ready || pending) return; downloadJson("settings.json", { ...settings, branding: { ...settings.branding, ...brand } }); settingsDirty = false; });
 window.addEventListener("beforeunload", event => {
-  if (appsDirty || settingsDirty || pending || variantEdit) { event.preventDefault(); event.returnValue = ""; }
+  if (dirtyPlatforms.size || settingsDirty || pending || variantEdit) { event.preventDefault(); event.returnValue = ""; }
 });
 async function initialize() {
   try {
     try { if (localStorage.getItem("bra1d-ipa-theme") === "light") document.documentElement.dataset.theme = "light"; } catch {}
-    [apps, settings] = await Promise.all([readCatalogFile("apps.json"), readCatalogFile("settings.json")]);
+    [apps, settings] = await Promise.all([readAppsCatalog(), readCatalogFile("settings.json")]);
     if (!Array.isArray(apps) || !apps.every(app => app && typeof app.name === "string" && typeof app.platform === "string") ||
         !settings || typeof settings !== "object" || Array.isArray(settings)) throw new Error("Invalid app or settings JSON.");
     for (const [index, app] of apps.entries()) $("app-select").add(new Option(app.name + " (" + (app.platform === "iphone" ? "IPA" : "APK") + ")", String(index)));
@@ -333,7 +348,7 @@ async function initialize() {
     $("editor-fields").disabled = false;
     $("load-status").hidden = true;
   } catch (error) {
-    $("load-status").textContent = "Could not load existing configuration. Refresh or check apps.json and settings.json on GitHub.";
+    $("load-status").textContent = "Could not load existing configuration. Check android_apps.json, iphone_apps.json and settings.json on GitHub.";
     $("load-status").setAttribute("role", "alert");
   }
 }
