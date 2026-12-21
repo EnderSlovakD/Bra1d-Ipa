@@ -17,6 +17,17 @@ function validApp(app) {
 
 const versionDialog = byId("version-dialog");
 let previousFocus = null;
+function optionLink(option, inDialog = false) {
+  const link = element("a", inDialog ? "download version-download" : "download", "Download");
+  link.href = option.href;
+  if (option.file) link.download = option.file;
+  if (inDialog && new URL(option.href, document.baseURI).origin !== location.origin) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  link.setAttribute("aria-label", "Download " + option.name + (option.developer ? " by " + option.developer : ""));
+  return link;
+}
 function showVersions(app, trigger) {
   const options = downloadOptions(app);
   byId("dialog-title").textContent = app.name;
@@ -31,14 +42,7 @@ function showVersions(app, trigger) {
     info.append(element("h3", "", option.name));
     const meta = [option.developer, option.version].filter(Boolean).join(" · ");
     if (meta) info.append(element("p", "version-meta", meta));
-    const link = element("a", "download version-download", "Download");
-    link.href = option.href;
-    if (option.file) link.download = option.file;
-    if (new URL(option.href, document.baseURI).origin !== location.origin) {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    }
-    link.setAttribute("aria-label", "Download " + option.name + (option.developer ? " by " + option.developer : ""));
+    const link = optionLink(option, true);
     row.append(icon, info, link);
     return row;
   });
@@ -63,12 +67,18 @@ function card(app) {
   icon.setAttribute("aria-hidden", "true");
   displayImage(icon, app.logo, app.name.trim()[0].toUpperCase());
   const bottom = element("div", "card-bottom", "");
-  const button = element("button", "download", "Download");
-  button.type = "button";
-  button.setAttribute("aria-label", "Choose download version for " + app.name + " (" + format + ")");
-  button.setAttribute("aria-haspopup", "dialog");
-  button.onclick = () => showVersions(app, button);
-  bottom.append(element("span", "tag", format), button);
+  const options = downloadOptions(app);
+  bottom.append(element("span", "tag", format));
+  if (options.length === 1) {
+    bottom.append(optionLink(options[0]));
+  } else if (options.length > 1) {
+    const button = element("button", "download", "Download");
+    button.type = "button";
+    button.setAttribute("aria-label", "Choose from " + options.length + " download versions for " + app.name + " (" + format + ")");
+    button.setAttribute("aria-haspopup", "dialog");
+    button.onclick = () => showVersions(app, button);
+    bottom.append(button);
+  }
   article.append(icon, element("h3", "", app.name), element("p", "", app.description), bottom);
   return article;
 }
