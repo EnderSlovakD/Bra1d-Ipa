@@ -36,5 +36,12 @@
     "description": "Geode is a Geometry Dash mod loader that lets you easily install, manage, and customize mods, adding new features and enhancing your gameplay experience.",
     "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/ApkFiles/geode-launcher-v1.9.1.apk",
     "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIX5oC4Qb8uXOYsP4Ixs_uoiIH1UGbop_FeDBEmVPBug&s=10"
+  },
+  {
+    "platform": "android",
+    "name": "Geometry Dash",
+    "description": "Geometry Dash For Free.",
+    "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/ApkFiles/Geometry.Dash_2.2081.apk",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStPmruI_hG-7OgndHuCvkQe5qEqbP_cnnezBQj5yQDKA&s=10"
   }
 ]
