@@ -5,5 +5,12 @@
     "description": "Delta is a revolutionary new way to experience the world of scripting with its extensive library of features that will make your life easier.",
     "downloadUrl": "https://delta.filenetwork.vip/file/Delta-2.750.2046-03.apk",
     "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Roblox_Corporation_2025_logo.svg/960px-Roblox_Corporation_2025_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+  },
+  {
+    "platform": "android",
+    "name": "Geode",
+    "description": "Geode is a Geometry Dash mod loader that lets you easily install, manage, and customize mods, adding new features and enhancing your gameplay experience.",
+    "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/ApkFiles/geode-launcher-v1.9.1.apk",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIX5oC4Qb8uXOYsP4Ixs_uoiIH1UGbop_FeDBEmVPBug&s=10"
   }
 ]
