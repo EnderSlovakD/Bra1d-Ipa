@@ -26,5 +26,19 @@
     "description": "Taurus is an unofficial Spotify mod featuring synchronized lyrics, karaoke mode, animated album covers, Dynamic Island integration, advanced audio effects, customizable themes, and more.",
     "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/IpaFiles/Taurus0.60.5.2.00.ipa",
     "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTM8a6bPbcPXqQ9dpAs2lwpwBT9Ds0YPoEWoGoFKf8NxA&s=10"
+  },
+  {
+    "platform": "iphone",
+    "name": "Geode",
+    "description": "Geode is a Geometry Dash mod loader that lets you easily install, manage, and customize mods, adding new features and enhancing your gameplay experience.",
+    "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/IpaFiles/com.geode.launcher_1.6.1.ipa",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIX5oC4Qb8uXOYsP4Ixs_uoiIH1UGbop_FeDBEmVPBug&s=10"
+  },
+  {
+    "platform": "iphone",
+    "name": "Geometry Dash",
+    "description": "Geometry Dash For Free.",
+    "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/IpaFiles/Geometry_Dash_2.208_topvdi6u.ipa",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStPmruI_hG-7OgndHuCvkQe5qEqbP_cnnezBQj5yQDKA&s=10"
   }
 ]
