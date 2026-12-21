@@ -25,6 +25,13 @@
   },
   {
     "platform": "android",
+    "name": "Spotify Modded",
+    "description": "Modified Spotify for Android featuring ad-free music, unlimited skips, high-quality audio, and unlocked playback controls for an enhanced listening experience.",
+    "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/ApkFiles/Spotify_Pro_9.1.36.1948_151061948_eca7c8.apk",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTM8a6bPbcPXqQ9dpAs2lwpwBT9Ds0YPoEWoGoFKf8NxA&s=10"
+  },
+  {
+    "platform": "android",
     "name": "Geode",
     "description": "Geode is a Geometry Dash mod loader that lets you easily install, manage, and customize mods, adding new features and enhancing your gameplay experience.",
     "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/ApkFiles/geode-launcher-v1.9.1.apk",
