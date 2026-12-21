@@ -11,7 +11,17 @@
     "name": "Tiktok Modded",
     "description": "TiktokYou is Easier To Use, TikTokModCloud is better",
     "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/ApkFiles/TikTok_You-5.2.47.9.3.apk",
-    "logo": "https://img.magnific.com/premium-vector/tik-tok-logo_578229-290.jpg?semt=ais_hybrid&w=740&q=80"
+    "logo": "https://img.magnific.com/premium-vector/tik-tok-logo_578229-290.jpg?semt=ais_hybrid&w=740&q=80",
+    "variants": [
+      {
+        "name": "TiktokYou",
+        "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/ApkFiles/TikTok_You-5.2.47.9.3.apk"
+      },
+      {
+        "name": "TikTokModCloud",
+        "downloadUrl": "https://github.com/namecallfilter/tiktokmodcloud/releases/download/v46.4.3-mod-fix/46.4.3_universal_fix.apk"
+      }
+    ]
   },
   {
     "platform": "android",
