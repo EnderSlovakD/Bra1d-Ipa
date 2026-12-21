@@ -21,9 +21,11 @@ select,input,textarea{font:inherit;color:var(--text);background:var(--panel2);bo
 .controls{display:flex;gap:.5rem;flex-wrap:wrap}.controls button[aria-pressed="true"]{border-color:var(--purple);background:var(--panel2)}.muted,.card p,.count,.download{font-size:.9rem}.grid{grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr))}.empty{background:var(--panel)}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}footer{margin-top:48px;color:var(--muted);font-size:.9rem}main{margin-top:clamp(28px,6vw,72px)}.card h3{overflow-wrap:anywhere}
 /* Custom images keep their original aspect ratio. */
 header{height:auto;min-height:76px;padding-top:10px;padding-bottom:10px;gap:12px}
-.brand{min-width:0}.brand .logo{width:var(--logo-size,38px);height:var(--logo-size,38px);flex:none}
+.brand{min-width:0}.brand .logo{width:clamp(20px,var(--logo-size,30px),36px);height:clamp(20px,var(--logo-size,30px),36px);max-width:36px;max-height:36px;flex:none}
+.app-icon{width:42px;height:42px;max-width:42px;max-height:42px;flex:none}
+.logo,.app-icon{position:relative;overflow:hidden}
 .logo.has-image,.app-icon.has-image{background:transparent;box-shadow:none}
-.logo img,.app-icon img{width:100%;height:100%;object-fit:contain;display:block;border-radius:inherit}.brand .logo.has-image{width:auto;max-width:min(200px,41vw)}.brand .logo img{width:auto;max-width:100%;height:100%}
+.logo img,.app-icon img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:inherit}
 #brand-title{overflow-wrap:anywhere}
 .editor-link{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:420px){header{padding-inline:14px}.brand{font-size:18px;gap:8px}.theme-btn{padding:9px 10px;white-space:nowrap}}
@@ -38,4 +40,4 @@ header{height:auto;min-height:76px;padding-top:10px;padding-bottom:10px;gap:12px
 <div class="section-head"><h2 id="heading">iPhone apps</h2><span class="muted" id="count" role="status">Loading…</span></div>
 <div id="grid" class="grid"></div><noscript>Enable JavaScript to browse the catalog.</noscript>
 <nav id="pager" class="toolbar" aria-label="Result pages" hidden><button class="secondary" id="previous">Previous</button><button class="secondary" id="next">Next</button></nav>
-<footer><a class="editor-link" href="./logos.html">Logo editor</a></footer></main><script src="./branding.js" defer></script><script src="./catalog.js" defer></script></body></html>
+<footer><a class="editor-link" href="./logos.html">Logo editor</a></footer></main><script src="./branding.js?v=1.2" defer></script><script src="./catalog.js" defer></script></body></html>

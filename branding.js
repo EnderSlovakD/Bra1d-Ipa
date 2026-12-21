@@ -38,7 +38,7 @@ function readBranding(settings) {
   return {
     logo: imageSource(b.logo) || "",
     favicon: imageSource(b.favicon) || "",
-    size: Number.isFinite(b.size) ? Math.min(76, Math.max(28, b.size)) : 38,
+    size: Number.isFinite(b.size) ? Math.min(36, Math.max(20, b.size)) : 30,
     showTitle: b.showTitle !== false,
     revision: typeof b.revision === "number" && Number.isFinite(b.revision) ? b.revision : 0
   };
