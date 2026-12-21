@@ -29,6 +29,13 @@
   },
   {
     "platform": "iphone",
+    "name": "Youtube Modded",
+    "description": "A modded YouTube for iOS featuring ad-free videos, background playback, video downloads, SponsorBlock, Picture-in-Picture, enhanced video quality, and extensive interface customization.",
+    "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/IpaFiles/YouTubePlus_21.50.4_6.0.3.ipa",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/YouTube_social_white_square_%282024%29.svg/3840px-YouTube_social_white_square_%282024%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+  },
+  {
+    "platform": "iphone",
     "name": "Geode",
     "description": "Geode is a Geometry Dash mod loader that lets you easily install, manage, and customize mods, adding new features and enhancing your gameplay experience.",
     "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/IpaFiles/com.geode.launcher_1.6.1.ipa",
