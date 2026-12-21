@@ -8,6 +8,13 @@
   },
   {
     "platform": "android",
+    "name": "Tiktok Modded",
+    "description": "TiktokYou is Easier To Use, TikTokModCloud is better",
+    "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/ApkFiles/TikTok_You-5.2.47.9.3.apk",
+    "logo": "https://img.magnific.com/premium-vector/tik-tok-logo_578229-290.jpg?semt=ais_hybrid&w=740&q=80"
+  },
+  {
+    "platform": "android",
     "name": "Geode",
     "description": "Geode is a Geometry Dash mod loader that lets you easily install, manage, and customize mods, adding new features and enhancing your gameplay experience.",
     "downloadUrl": "https://github.com/EnderSlovakD/Bra1d-Ipa/releases/download/ApkFiles/geode-launcher-v1.9.1.apk",
